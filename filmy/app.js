@@ -5,8 +5,7 @@ const session = require("express-session");
 const methodOverride = require("method-override");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
-const mysRoutes = require("./routes/mysRoutes");
-const zadostRoutes = require("./routes/zadostRoutes");
+const filmRoutes = require("./routes/filmRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
@@ -30,12 +29,11 @@ app.use((req, res, next) => {
 });
 
 app.use("/", authRoutes);
-app.use("/mysi", mysRoutes);
-app.use("/zadosti", zadostRoutes);
+app.use("/filmy", filmRoutes);
 app.use("/admin", adminRoutes);
 
 app.get("/", (req, res) => {
-  res.redirect("/mysi");
+  res.redirect("/filmy");
 });
 
 app.listen(PORT, () => {
