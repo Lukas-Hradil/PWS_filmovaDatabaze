@@ -3,49 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Přidat myš — MysDB</title>
+  <title>Přidat film — FilmDB</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <%- include('../partials/navbar') %>
 
 <div class="container-sm">
-  <a href="/mysi" class="back-link">← Zpět na seznam</a>
+  <a href="/filmy" class="back-link">← Zpět na seznam</a>
   <div class="form-card">
-    <div class="form-title">Přidat novou myš</div>
-    <form action="/mysi" method="POST" enctype="multipart/form-data">
+    <div class="form-title">Přidat nový film</div>
+    <form action="/filmy" method="POST" enctype="multipart/form-data">
       <div class="form-group">
-        <label class="form-label">Jméno myši</label>
-        <input class="form-control" type="text" name="name" placeholder="Logitech MX Master 3" required>
+        <label class="form-label">Název filmu</label>
+        <input class="form-control" type="text" name="nazev" placeholder="Pulp Fiction" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Typ</label>
-          <select class="form-control" name="typ" required>
-            <option value="">-- Vyber typ --</option>
-            <option value="drátová">Drátová</option>
-            <option value="bezdrátová">Bezdrátová</option>
-          </select>
+        <label class="form-label">Režisér</label>
+        <input class="form-control" type="text" name="reziser" placeholder="Quentin Tarantino" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Kategorie</label>
-        <select class="form-control" name="kategorie" required>
-          <option value="">-- Vyber kategorii --</option>
-          <option value="herní">Herní</option>
-          <option value="ergonomická">Ergonomická</option>
-          <option value="kancelářská">Kancelářská</option>
-          <option value="cestovní">Cestovní</option>
-          <option value="vertikální">Vertikální</option>
+        <label class="form-label">Rok vydání</label>
+        <input class="form-control" type="number" name="rok" placeholder="1994" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Žánr</label>
+        <select class="form-control" name="zanr" required>
+          <option value="">-- Vyber žánr --</option>
+          <option value="Akční">Akční</option>
+          <option value="Komedie">Komedie</option>
+          <option value="Drama">Drama</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Horor">Horor</option>
+          <option value="Dokument">Dokument</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">Popis</label>
-        <textarea class="form-control" name="description" placeholder="Stručný popis myši…" required></textarea>
+        <label class="form-label">Popis děje</label>
+        <textarea class="form-control" name="popis" placeholder="Stručný popis filmu…" required></textarea>
       </div>
       <div class="form-group">
-        <label class="form-label">Fotografie</label>
+        <label class="form-label">Filmový plakát (Fotografie)</label>
         <input class="form-control form-control-file" type="file" name="image" accept="image/*">
       </div>
-      <button type="submit" class="btn btn-primary btn-full">Uložit myš</button>
+      <button type="submit" class="btn btn-primary btn-full">Uložit film</button>
     </form>
   </div>
 </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MysDB — Přehled myší</title>
+  <title>FilmDB — Přehled filmů</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -12,34 +12,34 @@
 <div class="container">
   <div class="page-header flex-between">
     <div>
-      <h1>Evidence myší</h1>
-      <p><%= mysi.length %> myší v databázi</p>
+      <h1>Filmová databáze</h1>
+      <p><%= filmy.length %> filmů v databázi</p>
     </div>
   </div>
 
-  <% if (mysi.length === 0) { %>
+  <% if (filmy.length === 0) { %>
     <div class="empty-state">
-      <div class="empty-icon">🖱️</div>
-      <h3>Zatím žádné myši</h3>
-      <p>Začni přidáním první myši do databáze.</p>
+      <div class="empty-icon">🎬</div>
+      <h3>Zatím žádné filmy</h3>
+      <p>Začni přidáním prvního filmu do databáze.</p>
       <% if (user) { %>
-        <a href="/mysi/pridat" class="btn btn-primary mt-2">+ Přidat myš</a>
+        <a href="/filmy/pridat" class="btn btn-primary mt-2">+ Přidat film</a>
       <% } %>
     </div>
   <% } else { %>
     <div class="grid">
-      <% mysi.forEach(mys => { %>
-        <a href="/mysi/<%= mys._id %>" class="card">
-          <% if (mys.image) { %>
-            <img class="card-image" src="/uploads/<%= mys.image %>" alt="<%= mys.name %>">
+      <% filmy.forEach(film => { %>
+        <a href="/filmy/<%= film._id %>" class="card">
+          <% if (film.image) { %>
+            <img class="card-image" src="/uploads/<%= film.image %>" alt="<%= film.nazev %>">
           <% } else { %>
-            <div class="card-image-placeholder">🖱️</div>
+            <div class="card-image-placeholder">🎬</div>
           <% } %>
           <div class="card-body">
-            <div class="card-title"><%= mys.name %></div>
+            <div class="card-title"><%= film.nazev %></div>
             <div class="card-meta">
-              <span class="badge badge-orange"><%= mys.typ %></span>
-              <span class="badge badge-gray"><%= mys.age %> měs.</span>
+              <span class="badge badge-orange"><%= film.zanr %></span>
+              <span class="badge badge-gray"><%= film.rok %></span>
             </div>
           </div>
         </a>
