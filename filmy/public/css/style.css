@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap');
 
+/* Hlavní proměnné */
 :root {
-
   --bg-color: #030712; 
 
   --surface: rgba(31, 41, 55, 0.4); 
@@ -9,11 +9,9 @@
   --border: rgba(255, 255, 255, 0.08);
   --border-glow: rgba(139, 92, 246, 0.5);
   
-
   --text-main: #f9fafb;
   --text-muted: #9ca3af;
   
-
   --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
   --accent-hover: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
   --accent-solid: #8b5cf6;
@@ -23,10 +21,11 @@
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Reset stylů */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Pozadí stránky */
 body {
-
   background: radial-gradient(circle at top right, #111827 0%, var(--bg-color) 100%);
   color: var(--text-main);
   font-family: 'Outfit', sans-serif; 
@@ -36,7 +35,7 @@ body {
   background-attachment: fixed;
 }
 
-
+/* Horní navigace */
 .navbar {
   background: rgba(3, 7, 18, 0.7);
   backdrop-filter: blur(12px);
@@ -74,17 +73,18 @@ body {
 .logout-form { margin: 0; display: inline; }
 .logout-btn { background: none; border: none; cursor: pointer; font-family: inherit; font-size: 1.05rem; }
 
-
+/* Hlavní rozložení */
 .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
 .container-sm { max-width: 500px; margin: 0 auto; padding: 4rem 2rem; }
-
 
 .page-header { margin-bottom: 3.5rem; text-align: center; }
 .page-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 0.5rem; }
 .page-header p { color: var(--text-muted); font-size: 1.1rem; }
 
-
+/* Mřížka karet */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2.5rem; }
+
+/* Kartička filmu */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -107,7 +107,7 @@ body {
 .card-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-meta { display: flex; gap: 0.5rem; }
 
-
+/* Štítky žánrů */
 .badge { 
   background: rgba(255, 255, 255, 0.1); padding: 0.3rem 0.8rem; 
   border-radius: 20px; font-weight: 500; font-size: 0.8rem; color: var(--text-muted); border: 1px solid var(--border);
@@ -116,7 +116,7 @@ body {
   color: #fff; background: rgba(139, 92, 246, 0.2); border-color: rgba(139, 92, 246, 0.4);
 }
 
-
+/* Tlačítka */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.5rem;
   border-radius: 30px; font-weight: 600; border: none; cursor: pointer; text-decoration: none;
@@ -133,7 +133,7 @@ body {
 .btn-danger:hover { background: rgba(239, 68, 68, 0.2); color: #fff; border-color: var(--danger); }
 .btn-full { width: 100%; }
 
-
+/* Detail filmu */
 .detail-layout { display: grid; grid-template-columns: 320px 1fr; gap: 4rem; align-items: start; }
 @media (max-width: 800px) { .detail-layout { grid-template-columns: 1fr; } }
 .detail-image { width: 100%; border-radius: var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,0.5); border: 1px solid var(--border); }
@@ -146,7 +146,6 @@ body {
 .prop-label { color: var(--text-muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; }
 .prop-value { font-weight: 500; font-size: 1.1rem; }
 
-
 .action-row { display: flex; gap: 1rem; }
 .action-row form { margin: 0; display: flex; }
 .action-row .btn,
@@ -156,7 +155,7 @@ body {
   justify-content: center;
 }
 
-
+/* Formuláře */
 .form-card, .auth-card { 
   background: var(--surface); padding: 3rem; border-radius: var(--radius); 
   box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid var(--border);
@@ -182,7 +181,7 @@ textarea.form-control { min-height: 150px; resize: vertical; }
 .auth-footer a { color: var(--accent-solid); text-decoration: none; font-weight: 600; }
 .auth-footer a:hover { text-decoration: underline; }
 
-
+/* Tabulky */
 .table-wrapper { 
   background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
   backdrop-filter: blur(10px); overflow-x: auto; 
@@ -192,9 +191,7 @@ th { background: rgba(0,0,0,0.2); padding: 1.2rem; color: var(--text-muted); fon
 td { padding: 1.2rem; border-bottom: 1px solid var(--border); }
 tr:last-child td { border-bottom: none; }
 
-
-
-
+/* Tlačítko zpět */
 .btn-back {
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: rgba(255, 255, 255, 0.05); color: var(--text-muted);
@@ -207,7 +204,7 @@ tr:last-child td { border-bottom: none; }
   transform: translateX(-5px);
 }
 
-
+/*select */
 select.form-control {
   appearance: none;
   -webkit-appearance: none;
@@ -225,7 +222,7 @@ select.form-control option {
   padding: 10px;
 }
 
-
+/* Nahrávání souboru */
 input[type="file"].form-control {
   padding: 0.5rem;
 }
