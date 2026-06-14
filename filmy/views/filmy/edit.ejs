@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upravit <%= film.nazev %> — FilmDB</title>
+  <title>Upravit film — Filmová Databáze</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <%- include('../partials/navbar') %>
 
 <div class="container-sm">
-  <a href="/filmy/<%= film._id %>" class="back-link">← Zpět na detail</a>
+  <a href="/filmy/<%= film._id %>" class="btn-back">&larr; Zpět na detail</a>
+  
   <div class="form-card">
     <div class="form-title">Upravit film</div>
     <form action="/filmy/<%= film._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
@@ -29,13 +30,12 @@
       <div class="form-group">
         <label class="form-label">Žánr</label>
         <select class="form-control" name="zanr" required>
-         <option value="">-- Vyber žánr --</option>
-         <option value="Akční" <%= film.zanr === 'Akční' ? 'selected' : '' %>>Akční</option>
-         <option value="Komedie" <%= film.zanr === 'Komedie' ? 'selected' : '' %>>Komedie</option>
-         <option value="Drama" <%= film.zanr === 'Drama' ? 'selected' : '' %>>Drama</option>
-         <option value="Sci-Fi" <%= film.zanr === 'Sci-Fi' ? 'selected' : '' %>>Sci-Fi</option>
-         <option value="Horor" <%= film.zanr === 'Horor' ? 'selected' : '' %>>Horor</option>
-         <option value="Dokument" <%= film.zanr === 'Dokument' ? 'selected' : '' %>>Dokument</option>
+          <option value="Akční" <%= film.zanr === 'Akční' ? 'selected' : '' %>>Akční</option>
+          <option value="Komedie" <%= film.zanr === 'Komedie' ? 'selected' : '' %>>Komedie</option>
+          <option value="Drama" <%= film.zanr === 'Drama' ? 'selected' : '' %>>Drama</option>
+          <option value="Sci-Fi" <%= film.zanr === 'Sci-Fi' ? 'selected' : '' %>>Sci-Fi</option>
+          <option value="Horor" <%= film.zanr === 'Horor' ? 'selected' : '' %>>Horor</option>
+          <option value="Dokument" <%= film.zanr === 'Dokument' ? 'selected' : '' %>>Dokument</option>
         </select>
       </div>
       <div class="form-group">
@@ -43,16 +43,10 @@
         <textarea class="form-control" name="popis" required><%= film.popis %></textarea>
       </div>
       <div class="form-group">
-        <label class="form-label">Nový plakát <span class="text-muted text-sm">(ponech prázdné pro zachování stávajícího)</span></label>
-        <% if (film.image) { %>
-          <img src="/uploads/<%= film.image %>" style="width:100%;border-radius:var(--radius-sm);margin-bottom:0.75rem;border:1px solid var(--border);">
-        <% } %>
-        <input class="form-control form-control-file" type="file" name="image" accept="image/*">
+        <label class="form-label">Nový filmový plakát (pokud chceš změnit)</label>
+        <input class="form-control" type="file" name="image" accept="image/*">
       </div>
-      <div class="action-row">
-        <button type="submit" class="btn btn-primary">Uložit změny</button>
-        <a href="/filmy/<%= film._id %>" class="btn btn-secondary">Zrušit</a>
-      </div>
+      <button type="submit" class="btn btn-primary btn-full">Uložit změny</button>
     </form>
   </div>
 </div>

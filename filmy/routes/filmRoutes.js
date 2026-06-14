@@ -2,7 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const path = require("path");
 
-// Konfigurace Multeru pro nahrávání plakátů k filmům
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "public/uploads/");
@@ -18,7 +18,7 @@ const filmController = require("../controllers/filmController");
 const requireLogin = require("../middlewares/authMiddleware");
 const requireAdmin = require("../middlewares/adminMiddleware");
 
-// Routy pro filmy
+
 router.get("/", filmController.vsechnyFilmy);
 router.get("/pridat", requireLogin, filmController.zobrazitFormularPridani);
 router.post("/", requireLogin, upload.single("image"), filmController.pridatFilm);

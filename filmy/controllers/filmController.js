@@ -15,11 +15,11 @@ exports.zobrazitFormularPridani = (req, res) => {
 };
 
 exports.pridatFilm = async (req, res) => {
-  // Tady chytáme přesně ty údaje, které máme v modelu Film
+
   const { nazev, reziser, zanr, rok, popis } = req.body;
   let image = "";
   
-  // Pokud uživatel nahraje přes Multer obrázek, uložíme jeho název
+
   if (req.file) {
     image = req.file.filename;
   }
@@ -37,7 +37,7 @@ exports.upravitFilm = async (req, res) => {
   const { nazev, reziser, zanr, rok, popis } = req.body;
   const data = { nazev, reziser, zanr, rok, popis };
   
-  // Pokud při úpravě nahraje nový obrázek, přepíšeme ten starý
+
   if (req.file) {
     data.image = req.file.filename;
   }

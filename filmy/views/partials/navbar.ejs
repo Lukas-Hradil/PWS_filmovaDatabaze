@@ -1,23 +1,23 @@
 <nav class="navbar">
-  <a href="/filmy" class="navbar-brand">
-    <span class="brand-dot"></span>
-    FilmDB
-  </a>
-  <div class="navbar-nav">
-    <% if (user) { %>
-        <a href="/filmy" class="nav-link">Přehled</a>
-    <% if (user.role === "admin") { %>
-        <a href="/admin/users" class="nav-link">Admin</a>
-    <% } %>
-        <a href="/filmy/pridat" class="nav-btn">+ Přidat film</a>
-        <form action="/logout" method="POST" style="display:inline;margin-left:0.25rem">
-        <button class="nav-btn" style="background:var(--surface2);color:var(--text-muted);border:1px solid var(--border);">
-        ⏏ <%= user.username %>
-        </button>
-  </form>
-<% } else { %>
-  <a href="/login" class="nav-link">Přihlásit se</a>
-  <a href="/register" class="nav-btn">Registrace</a>
-<% } %>
+  <div class="nav-container">
+    <a href="/filmy" class="navbar-brand">Filmová Databáze</a>
+    <div class="navbar-nav">
+      <% if (user) { %>
+          <a href="/filmy/pridat" class="nav-btn">Přidat film</a>
+          
+          <a href="/filmy" class="nav-link">Přehled</a>
+          
+      <% if (user.role === "admin") { %>
+          <a href="/admin/users" class="nav-link">Administrace</a>
+      <% } %>
+      
+          <form action="/logout" method="POST" class="logout-form">
+            <button class="nav-link logout-btn">Odhlásit (<%= user.username %>)</button>
+          </form>
+      <% } else { %>
+        <a href="/login" class="nav-link">Přihlásit se</a>
+        <a href="/register" class="nav-btn">Registrace</a>
+      <% } %>
+    </div>
   </div>
 </nav>

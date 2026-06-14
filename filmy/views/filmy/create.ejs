@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Přidat film — FilmDB</title>
+  <title>Přidat film — Filmová Databáze</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <%- include('../partials/navbar') %>
 
 <div class="container-sm">
-  <a href="/filmy" class="back-link">← Zpět na seznam</a>
+  <a href="/filmy" class="btn-back">&larr; Zpět na seznam</a>
   <div class="form-card">
     <div class="form-title">Přidat nový film</div>
     <form action="/filmy" method="POST" enctype="multipart/form-data">
       <div class="form-group">
         <label class="form-label">Název filmu</label>
-        <input class="form-control" type="text" name="nazev" placeholder="Pulp Fiction" required>
+        <input class="form-control" type="text" name="nazev" placeholder="" required>
       </div>
       <div class="form-group">
         <label class="form-label">Režisér</label>
-        <input class="form-control" type="text" name="reziser" placeholder="Quentin Tarantino" required>
+        <input class="form-control" type="text" name="reziser" placeholder="" required>
       </div>
       <div class="form-group">
         <label class="form-label">Rok vydání</label>
-        <input class="form-control" type="number" name="rok" placeholder="1994" required>
+        <input class="form-control" type="number" name="rok" placeholder="" required>
       </div>
       <div class="form-group">
         <label class="form-label">Žánr</label>
@@ -44,7 +44,7 @@
       </div>
       <div class="form-group">
         <label class="form-label">Filmový plakát (Fotografie)</label>
-        <input class="form-control form-control-file" type="file" name="image" accept="image/*">
+        <input class="form-control" type="file" name="image" accept="image/*">
       </div>
       <button type="submit" class="btn btn-primary btn-full">Uložit film</button>
     </form>

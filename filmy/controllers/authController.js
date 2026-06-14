@@ -35,7 +35,8 @@ exports.login = async (req, res) => {
     username: uzivatel.username,
     role: uzivatel.role
   };
-  res.redirect("/mysi");
+
+  res.redirect("/filmy");
 };
 
 exports.logout = (req, res) => {
@@ -43,4 +44,3 @@ exports.logout = (req, res) => {
     res.redirect("/login");
   });
 };
-
